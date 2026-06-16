@@ -82,14 +82,14 @@ echo "Requesting certificate for the following domains: $@"
 # Temporarily disable exit-on-error so we can catch the certbot exit code gracefully
 set +e 
 
-# certbot certonly \
-#   --dns-cloudflare \
-#   --dns-cloudflare-credentials "$CF_CREDENTIALS" \
-#   --dns-cloudflare-propagation-seconds 20 \
-#   --email "$EMAIL" \
-#   "${DOMAIN_ARGS[@]}" \
-#   --agree-tos \
-#   --non-interactive
+certbot certonly \
+  --dns-cloudflare \
+  --dns-cloudflare-credentials "$CF_CREDENTIALS" \
+  --dns-cloudflare-propagation-seconds 20 \
+  --email "$EMAIL" \
+  "${DOMAIN_ARGS[@]}" \
+  --agree-tos \
+  --non-interactive
 
 CERTBOT_EXIT_CODE=$?
 
